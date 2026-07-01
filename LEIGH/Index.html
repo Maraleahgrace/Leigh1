@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Ma'am Leigh! 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===================== DESIGN TOKENS ===================== */
+  :root{
+    --cream:#FBF3E7;
+    --cream-dim:#F3E6D4;
+    --blush:#F5C6D8;
+    --rose:#C2426B;
+    --rose-deep:#9C2E52;
+    --plum:#3B1F3D;
+    --plum-deep:#241127;
+    --gold:#D8A94B;
+    --gold-light:#F0D48A;
+    --ink:#2A1630;
+    --paper:#FFFDF9;
+
+    --font-display:'Cormorant Garamond', serif;
+    --font-body:'Quicksand', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    height:100%;
+    overflow:hidden;
+    background:var(--plum-deep);
+    font-family:var(--font-body);
+    color:var(--ink);
+  }
+
+  ::selection{ background:var(--gold); color:var(--plum-deep); }
+
+  button{ font-family:inherit; border:none; background:none; cursor:pointer; }
+
+  /* ===================== MOVING BACKGROUND ===================== */
+  /* Photo slideshow: three celebrant photos crossfade with a slow Ken Burns
+     pan/zoom, giving the "moving picture background" effect without video. */
+  #photo-bg-layer{
+    position:fixed; inset:0; z-index:0; overflow:hidden;
+    background:var(--plum-deep);
+  }
+  .bg-photo{
+    position:absolute; inset:0;
+    background-size:cover;
+    background-position:center 20%;
+    opacity:0;
+    animation-name:bgCycle, bgZoom;
+    animation-duration:24s, 24s;
+    animation-timing-function:ease-in-out, ease-in-out;
+    animation-iteration-count:infinite, infinite;
+  }
+  .bg-photo:nth-child(1){ background-image:url('6.jpg'); animation-delay:0s, 0s; }
+  .bg-photo:nth-child(1){ background-image:url('L.jpg'); animation-delay:0s, 0s; }
+  .bg-photo:nth-child(2){ background-image:url('n.jpg'); animation-delay:-8s, -8s; }
+  .bg-photo:nth-child(3){ background-image:url('5.jpg'); animation-delay:-16s, -16s; }
+  @keyframes bgCycle{
+    0%{ opacity:0; }
+    4%{ opacity:1; }
+    29%{ opacity:1; }
+    33%{ opacity:0; }
+    100%{ opacity:0; }
+  }
+  @keyframes bgZoom{
+    0%{ transform:scale(1.0); }
+    4%{ transform:scale(1.02); }
+    29%{ transform:scale(1.14); }
+    33%{ transform:scale(1.16); }
+    100%{ transform:scale(1.16); }
+  }
+  /* soft plum/gold colour wash so the photos read as one warm scene
+     and the white text stays legible on top */
+  #photo-bg-layer::after{
+    content:'';
+    position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg,
+        rgba(36,17,39,0.55) 0%,
+        rgba(36,17,39,0.4) 40%,
+        rgba(36,17,39,0.72) 78%,
+        rgba(36,17,39,0.92) 100%);
+  }
+
+  #bg-gradient{
+    position:fixed; inset:0; z-index:1;
+    mix-blend-mode:soft-light;
+    opacity:0.85;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(194,66,107,0.55), transparent 55%),
+      radial-gradient(ellipse at 80% 30%, rgba(216,169,75,0.35), transparent 50%),
+      radial-gradient(ellipse at 50% 85%, rgba(59,31,61,0.9), transparent 60%),
+      linear-gradient(135deg, var(--plum-deep), var(--plum) 45%, var(--rose-deep) 100%);
+    background-size:200% 200%;
+    animation:driftBG 18s ease-in-out infinite alternate;
+  }
+  @keyframes driftBG{
+    0%{ background-position:0% 0%; }
+    100%{ background-position:100% 100%; }
+  }
+
+  #confetti-canvas{
+    position:fixed; inset:0; z-index:2; pointer-events:none;
+  }
+
+  #balloon-layer{
+    position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden;
+  }
+  .balloon{
+    position:absolute;
+    bottom:-140px;
+    width:46px; height:58px;
+    border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+    opacity:0.85;
+    animation-name:floatUp;
+    animation-timing-function:ease-in;
+    animation-iteration-count:infinite;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+  }
+  .balloon::after{
+    content:'';
+    position:absolute; left:50%; bottom:-26px;
+    width:1px; height:26px;
+    background:rgba(255,255,255,0.35);
+    transform:translateX(-50%);
+  }
+  @keyframes floatUp{
+    0%{ transform:translateX(0) translateY(0) rotate(-4deg); opacity:0; }
+    8%{ opacity:0.85; }
+    50%{ transform:translateX(30px) translateY(-52vh) rotate(4deg); }
+    92%{ opacity:0.85; }
+    100%{ transform:translateX(-10px) translateY(-108vh) rotate(-3deg); opacity:0; }
+  }
+
+  .sparkle{
+    position:absolute;
+    width:4px; height:4px;
+    background:var(--gold-light);
+    border-radius:50%;
+    animation:twinkle 3.2s ease-in-out infinite;
+    box-shadow:0 0 6px 1px rgba(240,212,138,0.8);
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.15; transform:scale(0.8); }
+    50%{ opacity:1; transform:scale(1.3); }
+  }
+
+  /* ===================== APP SHELL ===================== */
+  #app{
+    position:relative; z-index:3;
+    width:100%; height:100%;
+  }
+
+  .page{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    padding:8vh 6vw 14vh;
+    opacity:0;
+    transform:translateX(60px) scale(0.98);
+    pointer-events:none;
+    transition:opacity 0.7s cubic-bezier(.22,.68,0,1.01), transform 0.7s cubic-bezier(.22,.68,0,1.01);
+    overflow-y:auto;
+  }
+  .page.active{
+    opacity:1;
+    transform:translateX(0) scale(1);
+    pointer-events:auto;
+  }
+  .page.exit-left{
+    transform:translateX(-60px) scale(0.98);
+  }
+
+  .page-inner{
+    max-width:760px;
+    width:100%;
+    text-align:center;
+    margin:auto;
+  }
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    font-family:var(--font-body);
+    font-weight:600;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:var(--gold-light);
+    opacity:0.9;
+    margin-bottom:1.2rem;
+  }
+  .headline{
+    font-family:var(--font-display);
+    font-weight:700;
+    line-height:1;
+    color:var(--paper);
+    text-shadow:0 4px 30px rgba(0,0,0,0.35);
+  }
+  .script-name{
+    display:block;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    background:linear-gradient(90deg, var(--gold-light), var(--gold) 45%, var(--rose) 80%, var(--gold-light));
+    background-size:300% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{
+    0%{ background-position:0% 50%; }
+    100%{ background-position:300% 50%; }
+  }
+
+  .lede{
+    font-family:var(--font-body);
+    font-weight:500;
+    color:var(--blush);
+    font-size:1.05rem;
+    margin-top:1.4rem;
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- PAGE 1 : HERO ---------- */
+  #page-hero .headline{ font-size:clamp(2.6rem, 8vw, 5.2rem); letter-spacing:0.02em; }
+  #page-hero .script-name{ font-size:clamp(2.2rem, 7vw, 4.4rem); margin-top:0.35rem; }
+
+  .emoji-row{
+    font-size:1.7rem;
+    margin-top:1.6rem;
+    letter-spacing:0.5rem;
+    filter:drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+  }
+
+  .cake-wrap{
+    margin:2.6rem auto 1.2rem;
+    width:230px;
+    filter:drop-shadow(0 18px 26px rgba(0,0,0,0.35));
+  }
+  .cake-hint{
+    font-size:0.82rem;
+    color:var(--blush);
+    opacity:0.8;
+    margin-top:0.7rem;
+    font-weight:500;
+    letter-spacing:0.02em;
+  }
+
+  .flame{
+    animation:flicker 1.4s ease-in-out infinite;
+    transform-origin:center bottom;
+    filter:drop-shadow(0 0 6px rgba(247,183,51,0.8));
+  }
+  @keyframes flicker{
+    0%,100%{ transform:scaleY(1) scaleX(1) rotate(0deg); }
+    25%{ transform:scaleY(1.08) scaleX(0.94) rotate(-2deg); }
+    50%{ transform:scaleY(0.92) scaleX(1.05) rotate(1deg); }
+    75%{ transform:scaleY(1.05) scaleX(0.96) rotate(2deg); }
+  }
+  .candle{ transition:transform 0.2s ease; }
+  .candle:hover{ transform:translateY(-2px); }
+
+  .explore-btn{
+    margin-top:2rem;
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    padding:0.9rem 2.2rem;
+    border-radius:999px;
+    background:linear-gradient(120deg, var(--gold-light), var(--gold));
+    color:var(--plum-deep);
+    font-weight:700;
+    font-size:1rem;
+    letter-spacing:0.03em;
+    box-shadow:0 10px 30px rgba(216,169,75,0.35), 0 0 0 1px rgba(255,255,255,0.15) inset;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .explore-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 36px rgba(216,169,75,0.5), 0 0 0 1px rgba(255,255,255,0.2) inset;
+  }
+  .explore-btn:active{ transform:translateY(0px) scale(0.97); }
+  .explore-btn svg{ width:16px; height:16px; }
+
+  /* ---------- PAGE 2 : LETTER ---------- */
+  .card{
+    background:linear-gradient(180deg, var(--paper), var(--cream));
+    border-radius:24px;
+    padding:clamp(2rem, 5vw, 3.4rem);
+    box-shadow:0 40px 80px rgba(0,0,0,0.4), 0 4px 14px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.4) inset;
+    position:relative;
+  }
+  .card::before{
+    content:'';
+    position:absolute; top:14px; left:14px; right:14px; bottom:14px;
+    border:1px solid rgba(194,66,107,0.22);
+    border-radius:18px;
+    pointer-events:none;
+  }
+  .card-seal{
+    position:absolute;
+    top:-22px; left:50%; transform:translateX(-50%);
+    width:44px; height:44px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 60%, var(--rose-deep) 130%);
+    box-shadow:0 8px 18px rgba(0,0,0,0.35);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem;
+  }
+  .card-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(1.6rem, 4.5vw, 2.4rem);
+    color:var(--rose-deep);
+    margin-bottom:1.4rem;
+    margin-top:0.6rem;
+  }
+  .salutation{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--plum);
+    text-align:left;
+    margin-bottom:0.4rem;
+  }
+  .letter-body{
+    text-align:left;
+    font-size:0.98rem;
+    line-height:1.75;
+    color:#4a3350;
+    display:flex;
+    flex-direction:column;
+    gap:0.9rem;
+  }
+  .letter-body strong{ color:var(--rose-deep); }
+  .signoff{
+    text-align:left;
+    margin-top:1.4rem;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--rose-deep);
+  }
+
+  /* ---------- PAGE 3 : PHOTO + MESSAGE ---------- */
+  .section-label{
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    color:var(--gold-light);
+    margin-bottom:1rem;
+    text-transform:uppercase;
+  }
+  .photo-frame{
+    width:min(300px, 70vw);
+    aspect-ratio:4/5;
+    margin:0 auto 0.8rem;
+    border-radius:14px;
+    background:linear-gradient(160deg, var(--paper), var(--cream-dim));
+    border:6px solid var(--paper);
+    outline:2px solid var(--gold);
+    outline-offset:4px;
+    box-shadow:0 25px 55px rgba(0,0,0,0.4);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  /* photo-frame holds the celebrant's picture — swap the <img> src in the
+     HTML (page 3) to use a different photo */
+  #celebrant-photo-slot{
+    width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .celebrant-photo{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .photo-caption{
+    font-family:var(--font-display);
+    font-style:italic;
+    color:var(--blush);
+    font-size:0.95rem;
+    margin-bottom:2.2rem;
+  }
+
+  .quote-card{
+    background:rgba(255,253,249,0.06);
+    border:1px solid rgba(240,212,138,0.35);
+    border-radius:18px;
+    padding:clamp(1.6rem, 4vw, 2.4rem);
+    position:relative;
+  }
+  .quote-mark{
+    font-family:var(--font-display);
+    font-size:3.2rem;
+    color:var(--gold);
+    line-height:0;
+    display:block;
+    margin-bottom:0.6rem;
+  }
+  .quote-text{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(1.15rem, 3vw, 1.5rem);
+    color:var(--paper);
+    line-height:1.55;
+  }
+
+  /* ---------- PAGE 4 : CLOSING ---------- */
+  .heart-icon{
+    font-size:2.4rem;
+    margin-bottom:0.6rem;
+    animation:pulseHeart 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseHeart{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.15); }
+  }
+  .from-label{
+    font-family:var(--font-body);
+    font-weight:600;
+    letter-spacing:0.1em;
+    color:var(--blush);
+    text-transform:uppercase;
+    font-size:0.85rem;
+    margin-top:0.6rem;
+  }
+  .from-name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2rem, 6vw, 3rem);
+    color:var(--gold-light);
+    letter-spacing:0.06em;
+  }
+  .fantastic-line{
+    margin-top:1.6rem;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:clamp(1.2rem, 3.5vw, 1.6rem);
+    color:var(--paper);
+  }
+  .celebrate-btn{
+    margin-top:2.4rem;
+    padding:1rem 2.6rem;
+    border-radius:999px;
+    background:linear-gradient(120deg, var(--rose), var(--rose-deep));
+    color:var(--paper);
+    font-weight:700;
+    font-size:1.05rem;
+    box-shadow:0 12px 34px rgba(194,66,107,0.5);
+    transition:transform 0.25s ease;
+  }
+  .celebrate-btn:hover{ transform:translateY(-3px) scale(1.03); }
+  .celebrate-btn:active{ transform:scale(0.96); }
+
+  .restart-link{
+    display:block;
+    margin-top:1.6rem;
+    font-size:0.85rem;
+    color:var(--blush);
+    opacity:0.7;
+    text-decoration:underline;
+  }
+  .restart-link:hover{ opacity:1; }
+
+  /* ===================== NAVIGATION CHROME ===================== */
+  .nav-arrow{
+    position:fixed; top:50%; transform:translateY(-50%);
+    z-index:10;
+    width:50px; height:50px;
+    border-radius:50%;
+    background:rgba(255,253,249,0.12);
+    border:1px solid rgba(255,253,249,0.28);
+    color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(8px);
+    box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    transition:background 0.2s ease, transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  }
+  .nav-arrow:hover{ background:rgba(255,253,249,0.24); transform:translateY(-50%) scale(1.1); box-shadow:0 10px 28px rgba(0,0,0,0.32); }
+  .nav-arrow:active{ transform:translateY(-50%) scale(0.95); }
+  .nav-arrow svg{ width:20px; height:20px; }
+  #prev-btn{ left:20px; }
+  #next-btn{ right:20px; }
+  /* Prev is always available so you can revisit any page at any time.
+     On page 1 it loops to the last page instead of disappearing. */
+  .nav-arrow.is-loop{ opacity:0.55; }
+  .nav-arrow.is-loop:hover{ opacity:1; }
+  #next-btn[disabled]{ opacity:0.35; }
+
+  .back-pill{
+    position:fixed; top:22px; left:22px;
+    z-index:10;
+    display:flex; align-items:center; gap:0.4rem;
+    padding:0.5rem 1rem 0.5rem 0.7rem;
+    border-radius:999px;
+    background:rgba(255,253,249,0.1);
+    border:1px solid rgba(255,253,249,0.25);
+    color:var(--blush);
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:0.78rem;
+    letter-spacing:0.03em;
+    backdrop-filter:blur(8px);
+    transition:background 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  }
+  .back-pill svg{ width:14px; height:14px; }
+  .back-pill:hover{ background:rgba(255,253,249,0.2); color:var(--paper); transform:translateX(-2px); }
+  .back-pill[hidden]{ display:none; }
+
+  .dots{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    z-index:10;
+    display:flex; gap:10px;
+    padding:10px 16px;
+    border-radius:999px;
+    background:rgba(255,253,249,0.08);
+    border:1px solid rgba(255,253,249,0.2);
+    backdrop-filter:blur(6px);
+  }
+  .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:rgba(255,253,249,0.35);
+    transition:all 0.3s ease;
+  }
+  .dot.active{
+    width:22px;
+    background:var(--gold-light);
+  }
+
+  .page-tag{
+    position:fixed; top:22px; left:50%; transform:translateX(-50%);
+    z-index:10;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:0.7rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--blush);
+    opacity:0.75;
+  }
+
+  @media (max-width:640px){
+    .nav-arrow{ width:40px; height:40px; }
+    #prev-btn{ left:10px; } #next-btn{ right:10px; }
+    .page{ padding:8vh 5vw 16vh; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- moving festive background -->
+  <div id="photo-bg-layer">
+    <div class="bg-photo"></div>
+    <div class="bg-photo"></div>
+    <div class="bg-photo"></div>
+  </div>
+  <div id="bg-gradient"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="balloon-layer"></div>
+
+  <div class="page-tag" id="page-tag">Page 1 of 4</div>
+
+  <main id="app">
+
+    <!-- ============ PAGE 1 — HERO ============ -->
+    <section class="page active" id="page-hero" data-index="0">
+      <div class="page-inner">
+        <p class="eyebrow">A Little Celebration For</p>
+        <h1 class="headline">HAPPY BIRTHDAY
+          <span class="script-name">Ma'am Leigh</span>
+        </h1>
+        <div class="emoji-row">🎉 🎂 🎈</div>
+
+        <div class="cake-wrap">
+          <svg id="cake-svg" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- plate -->
+            <ellipse cx="110" cy="182" rx="86" ry="10" fill="#00000030"/>
+            <!-- bottom tier -->
+            <rect x="30" y="140" width="160" height="40" rx="8" fill="#C2426B"/>
+            <rect x="30" y="140" width="160" height="10" rx="5" fill="#F5C6D8"/>
+            <!-- middle tier -->
+            <rect x="52" y="105" width="116" height="38" rx="8" fill="#9C2E52"/>
+            <rect x="52" y="105" width="116" height="9" rx="4.5" fill="#F5C6D8"/>
+            <!-- top tier -->
+            <rect x="74" y="72" width="72" height="36" rx="8" fill="#C2426B"/>
+            <rect x="74" y="72" width="72" height="9" rx="4.5" fill="#F5C6D8"/>
+            <!-- sprinkles -->
+            <circle cx="65" cy="160" r="2.5" fill="#F0D48A"/>
+            <circle cx="150" cy="165" r="2.5" fill="#FBF3E7"/>
+            <circle cx="100" cy="125" r="2" fill="#F0D48A"/>
+            <circle cx="140" cy="120" r="2" fill="#FBF3E7"/>
+            <!-- candles + flames (click to blow out) -->
+            <g class="candle" data-candle="1" style="cursor:pointer;">
+              <rect x="92" y="48" width="6" height="24" rx="2" fill="#F0D48A"/>
+              <ellipse class="flame" cx="95" cy="44" rx="5" ry="8" fill="#F7B733"/>
+            </g>
+            <g class="candle" data-candle="2" style="cursor:pointer;">
+              <rect x="107" y="42" width="6" height="30" rx="2" fill="#FBF3E7"/>
+              <ellipse class="flame" cx="110" cy="38" rx="5" ry="8" fill="#F7B733"/>
+            </g>
+            <g class="candle" data-candle="3" style="cursor:pointer;">
+              <rect x="122" y="48" width="6" height="24" rx="2" fill="#F0D48A"/>
+              <ellipse class="flame" cx="125" cy="44" rx="5" ry="8" fill="#F7B733"/>
+            </g>
+          </svg>
+          <p class="cake-hint" id="cake-hint">tap the candles &amp; make a wish 🕯️</p>
+        </div>
+
+        <button class="explore-btn" id="explore-btn" type="button">
+          Explore Her Birthday Wish
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 2 — LETTER ============ -->
+    <section class="page" id="page-letter" data-index="1">
+      <div class="page-inner">
+        <div class="card">
+          <div class="card-seal">🎂</div>
+          <p class="card-title">🌸 Wishing You a Wonderful Birthday! 🌸</p>
+          <p class="salutation">Dear Ma'am Leigh,</p>
+          <div class="letter-body">
+            <p><strong>Happy Birthday! 🎉</strong></p>
+            <p>On this special day, we celebrate not only your birthday but also the kindness, patience, and positivity you share with everyone around you. Your guidance, encouragement, and caring heart have made a meaningful difference in so many lives.</p>
+            <p>Thank you for your kindness, understanding, and unwavering support. Your generosity and dedication inspire us to become better each day. We are truly grateful for everything you do.</p>
+            <p>May your birthday be filled with love, laughter, good health, and countless blessings. May all your dreams and aspirations come true, and may the year ahead bring you even more happiness, success, and unforgettable moments.</p>
+            <p>Enjoy your special day surrounded by the people who love and appreciate you. You deserve all the joy and wonderful things life has to offer.</p>
+          </div>
+          <p class="signoff">🎈 Happy Birthday, Ma'am Leigh! 🎂</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 3 — PHOTO + SPECIAL MESSAGE ============ -->
+    <section class="page" id="page-photo" data-index="2">
+      <div class="page-inner">
+        <p class="section-label">📸 Birthday Picture</p>
+        <div class="photo-frame">
+          <img class="celebrant-photo" src="L.jpg" alt="Ma'am Leigh">
+        </div>
+        <p class="photo-caption">Our Ma'am Leigh, always glowing 🌼</p>
+
+        <p class="section-label" style="margin-top:2rem;">💖 Special Message</p>
+        <div class="quote-card">
+          <span class="quote-mark">&ldquo;</span>
+          <p class="quote-text">May your life continue to shine with joy, love, and success. Thank you for inspiring us with your kindness and compassion. Wishing you a birthday as wonderful as you are. Happy Birthday, Ma'am Leigh!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 4 — CLOSING ============ -->
+    <section class="page" id="page-closing" data-index="3">
+      <div class="page-inner">
+        <div class="heart-icon">❤️</div>
+        <p class="from-label">With Love</p>
+        <p class="from-name">From: ANGEL</p>
+        <p class="fantastic-line">Have a Fantastic Birthday! 🎉🎂🎁</p>
+        <button class="celebrate-btn" id="celebrate-btn" type="button">Celebrate! 🎊</button>
+        <a href="#" class="restart-link" id="restart-link">↺ Back to the beginning</a>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="back-pill" id="back-pill" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    Back
+  </button>
+
+  <button class="nav-arrow" id="prev-btn" type="button" aria-label="Previous page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+  </button>
+  <button class="nav-arrow" id="next-btn" type="button" aria-label="Next page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+
+  <div class="dots" id="dots"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

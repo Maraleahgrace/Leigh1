@@ -1,0 +1,27 @@
+HOW TO RUN THIS WEBSITE IN XAMPP
+=================================
+
+This site is plain HTML/CSS/JS (no PHP or database), so XAMPP just needs
+to serve the two files with Apache.
+
+1. Install/open XAMPP and start the Apache module from the XAMPP
+   Control Panel (click "Start" next to Apache).
+
+2. Find your XAMPP install folder, then open the "htdocs" folder inside it:
+   - Windows:  C:\xampp\htdocs
+   - macOS:    /Applications/XAMPP/htdocs
+   - Linux:    /opt/lampp/htdocs
+
+3. Create a new folder inside htdocs for the site, e.g.:
+   C:\xampp\htdocs\happy-birthday-leigh
+
+4. Copy BOTH files into that folder:
+   - index.html
+   - script.js
+   (If you add a real photo, put the image file in the same folder too.)
+
+5. Open your browser and go to:
+   http://localhost/happy-birthday-leigh/
+
+That's it — Apache will serve index.html, which loads script.js
+automatically. No PHP, MySQL, or extra XAMPP setup is required.
